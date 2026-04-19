@@ -1,0 +1,7 @@
+/* Component-scoped helpers (most styles are Tailwind utilities). */
+.glass {
+  background: rgba(10, 22, 40, 0.6);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
