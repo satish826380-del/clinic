@@ -1,16 +1,15 @@
 import { useState } from 'react'
 import ScrollReveal from './ScrollReveal'
 import { clinic, departments } from '../data/clinicData'
-import { FiMapPin, FiPhone, FiMail, FiClock, FiSend, FiCheckCircle } from 'react-icons/fi'
+import { FiCheckCircle, FiClock, FiMail, FiMapPin, FiPhone, FiSend } from 'react-icons/fi'
 
 export default function Contact() {
   const [submitted, setSubmitted] = useState(false)
   const [form, setForm] = useState({ name: '', phone: '', email: '', department: departments[0], date: '', message: '' })
 
-  const onChange = (e) => setForm(f => ({ ...f, [e.target.name]: e.target.value }))
+  const onChange = (e) => setForm((f) => ({ ...f, [e.target.name]: e.target.value }))
   const onSubmit = (e) => {
     e.preventDefault()
-    // Mock submit — in production wire to backend / email service
     setSubmitted(true)
     setTimeout(() => setSubmitted(false), 4000)
     setForm({ name: '', phone: '', email: '', department: departments[0], date: '', message: '' })
@@ -24,26 +23,28 @@ export default function Contact() {
   ]
 
   return (
-    <section id="contact" className="relative bg-navy py-16 sm:py-28 text-white">
-      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-8 sm:gap-12 px-4 sm:px-6 lg:grid-cols-2">
+    <section id="contact" className="section-wash relative bg-navy py-20 text-white sm:py-28">
+      <div className="section-frame grid grid-cols-1 gap-8 lg:grid-cols-[0.88fr_1.12fr] lg:gap-12">
         <ScrollReveal>
-          <span className="text-xs uppercase tracking-[0.3em] text-gold">Get In Touch</span>
-          <h2 className="mt-3 sm:mt-4 font-display text-3xl sm:text-4xl lg:text-5xl leading-tight">
-            Book Your <span className="italic text-gold">Consultation</span>.
+          <span className="eyebrow">Get In Touch</span>
+          <h2 className="mt-4 font-display text-4xl leading-tight sm:text-5xl lg:text-6xl">
+            Reserve a visit that feels
+            <br />
+            <span className="italic text-gold">considered from the first call.</span>
           </h2>
-          <p className="mt-4 sm:mt-5 max-w-md text-sm sm:text-base text-white/65">
-            Reach out — our patient concierge will respond within one business hour.
+          <p className="mt-5 max-w-md text-base leading-8 text-white/65">
+            Reach out and our patient concierge will respond within one business hour to coordinate the right doctor, date, and department.
           </p>
 
-          <div className="mt-8 sm:mt-10 space-y-3 sm:space-y-5">
+          <div className="mt-8 space-y-3 sm:mt-10 sm:space-y-4">
             {info.map(({ Icon, title, text }) => (
-              <div key={title} className="flex items-start gap-3 sm:gap-4 rounded-xl sm:rounded-2xl border border-white/5 bg-navy-light/40 p-4 sm:p-5 transition hover:border-gold/30">
-                <div className="flex h-10 w-10 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-lg sm:rounded-xl bg-gold/10 text-gold">
+              <div key={title} className="luxury-card flex items-start gap-3 p-4 sm:gap-4 sm:p-5">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gold/10 text-gold sm:h-11 sm:w-11">
                   <Icon size={16} />
                 </div>
                 <div className="min-w-0">
-                  <div className="text-[10px] sm:text-xs uppercase tracking-widest text-white/50">{title}</div>
-                  <div className="mt-0.5 sm:mt-1 text-xs sm:text-sm text-white/85 break-words">{text}</div>
+                  <div className="text-[10px] uppercase tracking-[0.24em] text-white/50 sm:text-xs">{title}</div>
+                  <div className="mt-1 break-words text-xs text-white/85 sm:text-sm">{text}</div>
                 </div>
               </div>
             ))}
@@ -51,18 +52,18 @@ export default function Contact() {
         </ScrollReveal>
 
         <ScrollReveal delay={150}>
-          <form onSubmit={onSubmit} className="rounded-2xl sm:rounded-3xl border border-white/10 bg-navy-light/60 p-5 sm:p-8 backdrop-blur-xl">
-            <h3 className="font-display text-xl sm:text-2xl">Appointment Form</h3>
-            <p className="mt-1 text-xs sm:text-sm text-white/60">Fill in the details — we'll confirm shortly.</p>
+          <form onSubmit={onSubmit} className="luxury-card rounded-[2rem] p-6 sm:p-8">
+            <h3 className="font-display text-3xl">Appointment Form</h3>
+            <p className="mt-2 text-sm text-white/60">Fill in the details and we’ll confirm shortly.</p>
 
-            <div className="mt-5 sm:mt-6 grid grid-cols-1 gap-3 sm:gap-4 sm:grid-cols-2">
+            <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
               <Field label="Full Name" name="name" value={form.name} onChange={onChange} required />
               <Field label="Phone" name="phone" value={form.phone} onChange={onChange} required />
               <Field label="Email" name="email" type="email" value={form.email} onChange={onChange} className="sm:col-span-2" />
               <div>
                 <Label>Department</Label>
                 <select name="department" value={form.department} onChange={onChange} className={inputCls}>
-                  {departments.map(d => <option key={d} className="bg-navy">{d}</option>)}
+                  {departments.map((d) => <option key={d} className="bg-navy">{d}</option>)}
                 </select>
               </div>
               <Field label="Preferred Date" name="date" type="date" value={form.date} onChange={onChange} />
@@ -72,7 +73,7 @@ export default function Contact() {
               </div>
             </div>
 
-            <button type="submit" className="group mt-5 sm:mt-6 inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-gold px-6 py-3 font-medium text-navy hover:animate-glow">
+            <button type="submit" className="group mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-gold px-6 py-3.5 font-semibold text-navy sm:w-auto">
               {submitted ? <><FiCheckCircle /> Request Received</> : <>Request Appointment <FiSend className="transition group-hover:translate-x-1" /></>}
             </button>
           </form>
@@ -83,8 +84,8 @@ export default function Contact() {
 }
 
 const inputCls =
-  'mt-1.5 sm:mt-2 w-full rounded-lg sm:rounded-xl border border-white/10 bg-navy/70 px-3 sm:px-4 py-2.5 sm:py-3 text-sm text-white placeholder-white/40 outline-none transition focus:border-gold/60'
-const Label = ({ children }) => <label className="text-[10px] sm:text-xs uppercase tracking-widest text-white/60">{children}</label>
+  'mt-2 w-full rounded-xl border border-white/10 bg-navy/70 px-4 py-3 text-sm text-white placeholder-white/40 outline-none transition focus:border-gold/60'
+const Label = ({ children }) => <label className="text-[10px] uppercase tracking-[0.24em] text-white/60 sm:text-xs">{children}</label>
 const Field = ({ label, className = '', ...rest }) => (
   <div className={className}>
     <Label>{label}</Label>

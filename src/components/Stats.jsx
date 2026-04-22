@@ -10,33 +10,33 @@ function Counter({ target, label }) {
 
   useEffect(() => {
     if (!visible) return
-    let start = 0
-    const dur = 1800
-    const t0 = performance.now()
+    const duration = 1800
+    const startedAt = performance.now()
     const tick = (t) => {
-      const p = Math.min((t - t0) / dur, 1)
-      setN(Math.floor(start + (numeric - start) * (1 - Math.pow(1 - p, 3))))
-      if (p < 1) requestAnimationFrame(tick)
+      const progress = Math.min((t - startedAt) / duration, 1)
+      setN(Math.floor(numeric * (1 - Math.pow(1 - progress, 3))))
+      if (progress < 1) requestAnimationFrame(tick)
     }
     requestAnimationFrame(tick)
   }, [visible, numeric])
 
   return (
-    <div ref={ref} className="text-center">
-      <div className="font-display text-3xl sm:text-5xl lg:text-6xl text-gold">
+    <div ref={ref} className="luxury-card p-6 text-center">
+      <div className="font-display text-4xl text-gold sm:text-5xl">
         {n.toLocaleString()}{suffix}
       </div>
-      <div className="mt-2 sm:mt-3 text-[10px] sm:text-xs uppercase tracking-[0.2em] sm:tracking-[0.3em] text-white/60">{label}</div>
+      <div className="mt-2 text-[10px] uppercase tracking-[0.26em] text-white/55 sm:text-xs">{label}</div>
     </div>
   )
 }
 
 export default function Stats() {
   return (
-    <section className="relative overflow-hidden bg-navy-dark py-14 sm:py-24 text-white">
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(56,189,248,0.1),transparent_60%)]" />
-      <div className="relative mx-auto grid max-w-7xl grid-cols-2 gap-6 sm:gap-10 px-4 sm:px-6 lg:grid-cols-4">
-        {stats.map(s => <Counter key={s.label} target={s.value} label={s.label} />)}
+    <section className="relative bg-[#0C1714] py-16 text-white sm:py-20">
+      <div className="section-frame">
+        <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+          {stats.map((s) => <Counter key={s.label} target={s.value} label={s.label} />)}
+        </div>
       </div>
     </section>
   )
